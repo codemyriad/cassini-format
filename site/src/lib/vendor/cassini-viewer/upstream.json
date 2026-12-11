@@ -18,7 +18,8 @@
     },
     "src/core/overlap.ts": {
       "source": "cassini-viewer/src/core/overlap.ts",
-      "sha256": "476b6da819a379a2d2c064120289ae929f53be3eab6675ba9a4b1fd2ba3b9740"
+      "sha256": "868eb3eee59db52a59c3b727df3faeede64dea1c913373d953ec5cf09db10327",
+      "commit": "44cf097943c787d7df2e3df6f395ee0018c92daf"
     },
     "src/core/playhead.ts": {
       "source": "cassini-viewer/src/core/playhead.ts",
@@ -63,7 +64,8 @@
     },
     "src/core/overlap.test.ts": {
       "source": "cassini-viewer/src/core/overlap.test.ts",
-      "sha256": "75de162effc01e7a04da697d5555c374e41f80a7b6829782b3a0793ad518dde7"
+      "sha256": "8ba928c890d9de3c43692f4c0f540e58cd9e3450e71e85022b9bc08e57d983a9",
+      "commit": "44cf097943c787d7df2e3df6f395ee0018c92daf"
     },
     "src/core/playhead.test.ts": {
       "source": "cassini-viewer/src/core/playhead.test.ts",

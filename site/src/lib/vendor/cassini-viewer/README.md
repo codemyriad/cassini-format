@@ -23,6 +23,8 @@ repeatable patches live in [`scripts/sync-viewer.mjs`](../../../../scripts/sync-
 - `viewer/portable.ts`: optional-value narrowing and type assertions required by
   the site's TypeScript checker. The projection's runtime behavior is unchanged.
 
+The overlap model and its regression tests use the per-file upstream revision in the lock. A sync without `--ref` reproduces these pins. An explicit `--ref` refreshes all files together.
+
 The remaining source files, including all overlap and interjection logic, are
 verbatim upstream source. Upstream core tests are retained and run by
 `npm run test:viewer`. The host's data adapter and shadow-DOM wrapper live in

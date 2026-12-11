@@ -82,7 +82,9 @@ if (args.includes('--check')) {
 	const ref = args.indexOf('--ref');
 	const commit = execFileSync('git', ['-C', repo, 'rev-parse', ref >= 0 ? args[ref + 1] : lock.commit], { encoding: 'utf8' }).trim();
 	for (const [file, entry] of Object.entries(lock.files)) {
-		const bytes = execFileSync('git', ['-C', repo, 'show', `${commit}:${entry.source}`]);
+		// An explicit full refresh supersedes individual backports.
+		if (ref >= 0) delete entry.commit;
+		const bytes = execFileSync('git', ['-C', repo, 'show', `${entry.commit ?? commit}:${entry.source}`]);
 		entry.sha256 = hash(bytes);
 		const patch = file === 'src/components/MeetingView.svelte' ? embedPatch : file === 'src/viewer/portable.ts' ? portableTypePatch : null;
 		const output = patch ? Buffer.from(patch(bytes.toString())) : bytes;
