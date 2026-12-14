@@ -24,12 +24,13 @@ export function loadCassiniEmbed(): Promise<void> {
 	loading ??= new Promise<void>((resolve, reject) => {
 		const script = document.createElement('script');
 		script.src = CASSINI_EMBED_SRC;
-		script.onload = () => resolve();
-		script.onerror = () => {
+		const fail = () => {
 			loading = null;
 			script.remove();
 			reject(new Error(`could not load ${CASSINI_EMBED_SRC}`));
 		};
+		script.onerror = fail;
+		script.onload = () => customElements.get('cassini-meeting') ? resolve() : fail();
 		document.head.appendChild(script);
 	});
 	return loading;
