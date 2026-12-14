@@ -138,10 +138,28 @@ Turn reconstruction, inline interjections, overlap labels, word seeking,
 playback and follow behavior are all Cassini's. The site has no transcript
 renderer of its own and no copy of the viewer's source.
 
-`src/lib/viewer/embed.ts` pins one exact viewer version. To move to a newer
-viewer, change `CASSINI_EMBED_VERSION` there, then check the example and a
-local file on `/try/`. `npm run check:embed`, which CI runs too, fails if the
-pinned build lacks a feature `CassiniEmbed.svelte` uses. To try an unreleased viewer, build it in a gocassini
+### Updating the viewer
+
+The site pins one published build. From `site/`, run the command below with
+the exact version supplied by the publisher. Use the release number without
+a leading v, or the full published name for a build from main.
+
+```sh
+npm run update:embed -- main-51cc71e1
+```
+
+The command checks the script, stylesheet and a translation on dist before
+it changes `src/lib/viewer/embed.ts`. It refuses the moving `v1` channel.
+Run `npm run dev`, play the homepage example and open a local file on
+`/try/`. Commit the pin and open a PR. CI repeats `npm run check:embed`.
+To roll back, run the same command with the previous version.
+
+If a build is missing, ask the publisher for its exact published version.
+Do not copy the viewer into this repository.
+
+### Trying local changes
+
+To try an unreleased viewer, build it in a gocassini
 checkout with `npm run build:public -w cassini-viewer`, serve `cassini-viewer/dist/public/`,
 and point the site at it:
 

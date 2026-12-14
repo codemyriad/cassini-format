@@ -10,7 +10,7 @@
  * `VITE_CASSINI_EMBED_SRC` points a local build at another copy of the embed,
  * for example one built from a gocassini checkout.
  */
-export const CASSINI_EMBED_VERSION = 'main-ac7ff29b';
+export const CASSINI_EMBED_VERSION = 'main-51cc71e1';
 
 export const CASSINI_EMBED_SRC: string =
 	import.meta.env.VITE_CASSINI_EMBED_SRC ||

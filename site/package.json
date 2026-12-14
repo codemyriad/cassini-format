@@ -14,6 +14,7 @@
     "gen:reader": "node scripts/gen-reader.mjs",
     "check:reader": "node scripts/gen-reader.mjs --check",
     "test": "vitest run",
+    "update:embed": "node scripts/check-embed.mjs --update",
     "check:embed": "node scripts/check-embed.mjs"
   },
   "devDependencies": {
