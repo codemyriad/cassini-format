@@ -75,7 +75,7 @@
 
 <style>
 	.cassini-host {
-		height: 480px;
+		height: var(--cassini-viewer-height, max(260px, 100svh - 11rem));
 		min-width: 0;
 	}
 	.compact {
