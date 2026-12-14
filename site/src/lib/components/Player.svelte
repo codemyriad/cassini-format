@@ -136,8 +136,7 @@
 				? `${start.value.replace('T', ' ')} (site's local time, zone not stated)`
 				: new Date(start.instantMs).toLocaleString(undefined, {
 						dateStyle: 'medium',
-						timeStyle: 'medium',
-						timeZoneName: 'short'
+						timeStyle: 'long'
 					});
 		return `${when}, from ${start.source}`;
 	});
