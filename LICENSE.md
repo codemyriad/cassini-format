@@ -10,7 +10,7 @@ Cassini application component used to demonstrate them.
 | schemas, drafts' schemas, and the conformance suite: `spec/*.json`, `spec/drafts/*.json`, `spec/conformance/**` | CC0-1.0 | [LICENSE-CC0-1.0.txt](LICENSE-CC0-1.0.txt) |
 | the byte-and-JSON layout documents: `spec/cassini-opus-audio-integrity-v1.md`, `spec/cassini-words-v1.md` | CC0-1.0 | see below |
 | reference code, meant to be copied: `tools/*`, and the site's code under `site/` other than its content and the patch exception below | CC0-1.0 | |
-| Cassini transcription fix: `site/scripts/cassini-vad-silence.patch` | AGPL-3.0 | same upstream license; patch against the revision recorded in the demo production record |
+| Cassini transcription fix: `site/scripts/cassini-vad-silence.patch` | AGPL-3.0 | [upstream license](https://github.com/codemyriad/gocassini/blob/main/LICENSE) for the revision in the demo production record |
 | the demo scripts, metadata and audio: `site/static/demo/*` | CC0-1.0 to the extent of the author's rights | test vectors; see below |
 
 The two layout documents are prose, but they are CC0 with the schemas rather

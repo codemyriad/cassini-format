@@ -142,11 +142,11 @@ renderer of its own and no copy of the viewer's source.
 viewer, change `CASSINI_EMBED_VERSION` there, then check the example and a
 local file on `/try/`. `npm run check:embed`, which CI runs too, fails if the
 pinned build lacks a feature `CassiniEmbed.svelte` uses. To try an unreleased viewer, build it in a gocassini
-checkout with `npm run build:public -w cassini-viewer`, serve `dist/public/`,
+checkout with `npm run build:public -w cassini-viewer`, serve `cassini-viewer/dist/public/`,
 and point the site at it:
 
 ```bash
-VITE_CASSINI_EMBED_SRC=http://localhost:4178/embed/viewer.js npm run dev
+VITE_CASSINI_EMBED_SRC=http://localhost:4178/viewer.js npm run dev
 ```
 
 `src/lib/viewer/CassiniEmbed.svelte` gives the element a blob URL of the bytes
