@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { readCassini, type ReadResult, type Word } from '../reader/cassini';
 import { toViewerArtifact, singleArtifactProvider } from './artifact';
 import { judgedDisplaySegments } from '../vendor/cassini-viewer/src/core/transcript';
+import { transcriptWordParts, tokensPreserveText } from '../vendor/cassini-viewer/src/core/wordInteraction';
 import { buildTranscriptRows } from '../vendor/cassini-viewer/src/core/overlap';
 
 function fixture(): ReadResult {
@@ -48,6 +49,84 @@ function fixture(): ReadResult {
 }
 
 describe('the format reader → Cassini viewer boundary', () => {
+	it('keeps mixed-script seek targets at the supplied word or phrase precision', () => {
+		const read = fixture();
+		const words = ['Lunch', '今天', '今天', '，', '我喝了茶,然后去office', 'café'].map(
+			(text, i) => ({ text, speaker: 'maya', startMs: i * 500, endMs: i * 500 + 450 })
+		);
+		read.transcript!.words = words;
+		const artifact = toViewerArtifact(read, 'blob:local');
+		const blocks = judgedDisplaySegments(artifact.index, artifact.displayTranscript!);
+		expect(artifact.displayTranscript!.blocks[0]).toMatchObject({
+			startMs: 0, endMs: 2950, wordCount: 5, timedWordCount: 5, timingCoverage: 1
+		});
+		for (const block of blocks) {
+			expect(tokensPreserveText(block.text, block.tokens)).toBe(true);
+			expect(block.referencesRejected).toBeFalsy();
+		}
+		const targets = blocks.flatMap(transcriptWordParts).filter((part) => part.startMs !== undefined);
+		expect(targets.map(({ text, startMs, endMs }) => ({ text, startMs, endMs }))).toEqual(
+			words.filter((word) => word.text !== '，').map(({ text, startMs, endMs }) => ({ text, startMs, endMs }))
+		);
+		expect(targets.every((part) => part.alignment === 'source')).toBe(true);
+	});
+
+	it('keeps surrounding punctuation out of seek targets in multilingual prose', () => {
+		const read = fixture();
+		read.transcript!.words = ['Hello,', '「你好！」', "don't", 'U.S.', 'cafe\u0301.'].map(
+			(text, i) => ({ text, speaker: 'maya', startMs: i * 500, endMs: i * 500 + 450 })
+		);
+		const artifact = toViewerArtifact(read, 'blob:local');
+		const blocks = judgedDisplaySegments(artifact.index, artifact.displayTranscript!);
+		const parts = blocks.flatMap(transcriptWordParts);
+		expect(parts.map(({ prefix, text }) => prefix + text).join('')).toBe(
+			"Hello, 「你好！」 don't U.S. cafe\u0301."
+		);
+		expect(parts.filter((part) => part.startMs !== undefined).map((part) => part.text)).toEqual([
+			'Hello', '你好', "don't", 'U.S', 'cafe\u0301'
+		]);
+	});
+
+	it('leaves rewritten multilingual prose and its alignment to the viewer', () => {
+		const read = fixture();
+		read.transcript!.words = [
+			{ text: '早上好', speaker: 'maya', startMs: 200, endMs: 800 }
+		];
+		read.manifest!.readableTranscript = {
+			version: 'transcript.readable.v1',
+			segments: [{
+				speaker: 'maya',
+				startMs: 200,
+				endMs: 800,
+				text: '晚上好',
+				sourceSegmentIds: ['seg_000000']
+			}]
+		};
+		const artifact = toViewerArtifact(read, 'blob:local');
+		const [block] = judgedDisplaySegments(artifact.index, artifact.displayTranscript!);
+		expect(block!.text).toBe('晚上好');
+		expect(tokensPreserveText(block!.text, block!.tokens)).toBe(true);
+		expect(block!.tokens.some((token) => token.alignment === 'source')).toBe(false);
+	});
+
+	it('bounds overlapping words by their full extent and excludes inverted intervals', () => {
+		const read = fixture();
+		read.transcript!.words = [
+			{ text: '今天', speaker: 'maya', startMs: 1000, endMs: 2200 },
+			{ text: '好', speaker: 'maya', startMs: 1200, endMs: 1600 },
+			{ text: '冷', speaker: 'maya', startMs: 1700, endMs: 1500 }
+		];
+		const artifact = toViewerArtifact(read, 'blob:local');
+		const block = artifact.displayTranscript!.blocks[0]!;
+		expect(block).toMatchObject({
+			startMs: 1000, endMs: 2200, wordCount: 3, timedWordCount: 2, timingCoverage: 2 / 3
+		});
+		const invalid = block.tokens.find((token) => token.text === '冷');
+		expect(invalid?.alignment).toBe('none');
+		expect(invalid?.startMs).toBeUndefined();
+		expect(invalid?.endMs).toBeUndefined();
+	});
+
 	it('reconstructs an overlapping backchannel inline without losing or retiming words', () => {
 		const read = fixture();
 		const original = structuredClone(read.transcript!.words);
