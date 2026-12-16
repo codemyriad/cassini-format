@@ -54,7 +54,7 @@
 				host.replaceChildren(element);
 			},
 			() => {
-				if (!cancelled) onunavailable('The Cassini viewer could not be loaded.');
+				if (!cancelled) onunavailable('The Zirmeto viewer could not be loaded.');
 			}
 		);
 		return () => {
@@ -70,7 +70,7 @@
 	class="cassini-host"
 	class:compact
 	bind:this={host}
-	aria-label="Cassini audio and transcript viewer"
+	aria-label="Zirmeto audio and transcript viewer"
 ></div>
 
 <style>

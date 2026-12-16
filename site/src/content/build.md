@@ -7,14 +7,14 @@ are standalone: copy one into your project, or use it to check what you built.
 | Browser reader | Opens a file and plays it with its transcript, without installing anything | JavaScript | CC0 reader, AGPL-3.0 transcript component | [Open a file](/try/) |
 | `cassini-read-pure.py` | Reads a file with no external tools; parses the Ogg container itself | Python, stdlib only | CC0 | [tools/](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-read-pure.py) |
 | `cassini-extract.py` | Prints the tags, the manifest or one transcript; `--check` verifies the payload digests | Python + ffprobe | CC0 | [tools/](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-extract.py) |
-| `cassini-pack.py` | Packs Ogg Opus audio and timed words into a Cassini file | Python, stdlib only | CC0 | [tools/](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-pack.py) |
+| `cassini-pack.py` | Packs Ogg Opus audio and timed words into a portable meeting file | Python, stdlib only | CC0 | [tools/](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-pack.py) |
 | `cassini-opus-digest.py` | Computes `exact-opus-audio-v1` from the spec alone | Python, stdlib only | CC0 | [tools/](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-opus-digest.py) |
 | `cassini-read.js` | Reads a file in the browser: `fetch`, `DecompressionStream`, `crypto.subtle` | JavaScript, no dependencies | CC0 | [tools/](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-read.js) |
 | Conformance suite | Test vectors and an adapter protocol for testing a reader in any language | Python harness | CC0 | [Run it](#check-a-file-then-test-your-implementation) |
 | ffprobe one-liner | Dumps the payload with no script and no library | Shell | — | [The payload, in one pipeline](/consume/#the-payload-in-one-pipeline) |
 
 The guides show them in use: [read a file in code](/consume/) and
-[create a Cassini file](/produce/).
+[create a portable meeting file](/produce/).
 
 ## Check a file, then test your implementation
 

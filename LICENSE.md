@@ -2,7 +2,7 @@
 
 A specification licensed AGPL-3.0 is a standard nobody can safely implement.
 The format and reference readers therefore have separate licenses from the
-Cassini application component used to demonstrate them.
+Zirmeto application component used to demonstrate them.
 
 | what | licence | file |
 |---|---|---|
@@ -10,7 +10,7 @@ Cassini application component used to demonstrate them.
 | schemas, drafts' schemas, and the conformance suite: `spec/*.json`, `spec/drafts/*.json`, `spec/conformance/**` | CC0-1.0 | [LICENSE-CC0-1.0.txt](LICENSE-CC0-1.0.txt) |
 | the byte-and-JSON layout documents: `spec/cassini-opus-audio-integrity-v1.md`, `spec/cassini-words-v1.md` | CC0-1.0 | see below |
 | reference code, meant to be copied: `tools/*`, and the site's code under `site/` other than its content and the patch exception below | CC0-1.0 | |
-| Cassini transcription fix: `site/scripts/cassini-vad-silence.patch` | AGPL-3.0 | [upstream license](https://github.com/codemyriad/gocassini/blob/main/LICENSE) for the revision in the demo production record |
+| Zirmeto transcription fix: `site/scripts/cassini-vad-silence.patch` | AGPL-3.0 | [upstream license](https://github.com/codemyriad/gocassini/blob/main/LICENSE) for the revision in the demo production record |
 | the demo scripts, metadata and audio: `site/static/demo/*` | CC0-1.0 to the extent of the author's rights | test vectors; see below |
 
 The two layout documents are prose, but they are CC0 with the schemas rather
@@ -27,7 +27,7 @@ No NASA, JPL or Caltech endorsement is implied.
 
 The earlier meeting demos are scripted, fictional conversations with synthetic voices.
 The earlier Lantern Festival fixture was made with Kokoro-82M and came from
-[gocassini](https://github.com/codemyriad/gocassini)'s test harness; the same
+[Zirmeto for Nextcloud](https://github.com/codemyriad/gocassini)'s test harness; the same
 author released that fixture here under CC0. The repair café conversation was
 written for this site and generated with Eleven v3. The author's CC0 dedication
 covers the scripts, metadata and generated audio to the extent the author holds
@@ -35,7 +35,7 @@ rights in them. It does not license third-party voice models, model weights,
 voices or services. [The production notes](site/static/demo/README.md) identify
 the models, voices, timing and editing used for each example.
 
-The Cassini implementation stays AGPL-3.0, including the transcript viewer this
+The Zirmeto implementation stays AGPL-3.0, including the transcript viewer this
 website loads from `dist.gocassini.com`. None of its source is in this
 repository; it is in [gocassini](https://github.com/codemyriad/gocassini).
 The standalone browser reader (`site/src/lib/reader/cassini.ts` and
@@ -51,8 +51,8 @@ License](https://www.w3.org/copyright/software-license/) or an equivalent.
 
 ## The name is not the product
 
-"Cassini" is the name of a meeting recorder. Whatever this format ends up
+"Zirmeto", previously "Cassini", is the name of a meeting recorder. Whatever this format ends up
 called, that name identifies the format and does not imply endorsement by, or
-affiliation with, the Cassini project or its authors. Implementations may state
+affiliation with, the Zirmeto project or its authors. Implementations may state
 that they read and write the format; they may not use the product name to
 describe themselves.

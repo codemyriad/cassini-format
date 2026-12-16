@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Design notes — Cassini format</title>
+	<title>Design notes — Portable meeting file</title>
 	<meta name="description" content="The measurements and arguments behind the parts of the spec that are not obvious." />
 </svelte:head>
 

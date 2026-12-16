@@ -8,7 +8,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.title} — Cassini format</title>
+	<title>{data.title} — Zirmeto</title>
 	<meta name="description" content={data.lede} />
 </svelte:head>
 

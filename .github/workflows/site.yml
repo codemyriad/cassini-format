@@ -1,6 +1,6 @@
 name: Site
 
-# Type-checks, tests and builds format.gocassini.com on every pull request, and
+# Type-checks, tests and builds format.zirmeto.talk on every pull request, and
 # deploys it to Cloudflare Pages (project cassini-format) on every push to main.
 #
 # No paths filter: the site renders SPEC.md, spec/, design/ and CHANGELOG.md,
@@ -55,7 +55,7 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          SITE_URL: https://format.gocassini.com
+          SITE_URL: https://format.zirmeto.talk
 
       - name: Deploy to Cloudflare Pages
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

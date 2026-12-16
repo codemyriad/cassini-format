@@ -4,10 +4,10 @@
 </script>
 
 <svelte:head>
-	<title>Changelog — Cassini format</title>
+	<title>Changelog — Portable meeting file</title>
 	<meta
 		name="description"
-		content="Versions of the Cassini portable meeting format: version 1, the private drafts before it, and the specification changes since."
+		content="Versions of the portable meeting file format: version 1, the private drafts before it, and the specification changes since."
 	/>
 </svelte:head>
 

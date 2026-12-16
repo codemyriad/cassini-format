@@ -1,12 +1,12 @@
-# Cassini portable meeting format
+# Portable meeting file format
 
 Date: 2026-09-02
 
 Status: published, version 1
 
-Revised: 2026-11-09. [Changes](CHANGELOG.md#specification-changes-that-are-not-format-changes); the 2026-09-07 revision's [compatibility and implementation notes](design/format-simplification-2026-09-07.md#compatibility-and-cassini-follow-up).
+Revised: 2026-12-16. [Changes](CHANGELOG.md#specification-changes-that-are-not-format-changes); the 2026-09-07 revision's [compatibility and implementation notes](design/format-simplification-2026-09-07.md#compatibility-and-cassini-follow-up).
 
-A Cassini portable meeting is an ordinary Ogg Opus file that also carries its
+A portable meeting file is an ordinary Ogg Opus file that also carries its
 own transcript. Who spoke, what they said word by word with timestamps, and what
 produced that text all live in the file's OpusTags comment header, next to
 `TITLE` and `DATE`. A player that knows none of this plays the audio and ignores
@@ -87,14 +87,14 @@ because that is where a consumer needs them.
 
 ### File identification
 
-A file is a Cassini portable meeting when all three hold:
+A file is a portable meeting file when all three hold:
 
 1. it is Ogg Opus;
 2. its comment vector carries `CASSINI_FORMAT`;
 3. its comment vector carries a complete payload descriptor.
 
 The **payload descriptor** is the smallest set of tags that says both "this is
-a Cassini file" and "here is how to decode it". It is exactly these four:
+a portable meeting file" and "here is how to decode it". It is exactly these four:
 
 | Tag | Value |
 |---|---|
@@ -117,7 +117,7 @@ What a consumer does with the answer:
 The states are defined under [Trust and integrity](#trust-and-integrity).
 
 This document defines one version, `org.cassini.portable-meeting/1`. Two
-shapes came before it. Both were used only inside Cassini, neither was ever
+shapes came before it. Both were used only inside Zirmeto, neither was ever
 published, and they are kept in [`spec/drafts/`](spec/drafts/) for anyone who
 has to read one of those private files. Nothing in this document is
 version-conditional.
@@ -176,7 +176,7 @@ packet before parsing it. Taking "the second page" instead of "the second
 packet" truncates any header longer than one page, which is most of them.
 
 A consumer MUST read every comment. RFC 7845 lets a generic Opus reader ignore
-comments past the first 61,440 octets; a Cassini reader MUST NOT, because on a
+comments past the first 61,440 octets; a portable meeting file reader MUST NOT, because on a
 long recording the tags that make the file decodable can sit past that mark.
 It MUST still bound its own allocation, and MAY reject a header over 120 MB.
 
@@ -192,7 +192,7 @@ Three things the Vorbis comment format leaves open, pinned down here:
   MUST compare the value exactly as written. A tool rewriting a tag on a file it
   did not write MUST replace the spelling already there, not add a second
   comment under the canonical one.
-- **A name MAY repeat, and Cassini never repeats one.** Producers MUST NOT
+- **A name MAY repeat, and this format never repeats one.** Producers MUST NOT
   write a `CASSINI_*` name twice. A consumer that sees a repeat of a
   load-bearing tag MUST report `invalid-cassini-metadata` rather than pick one.
   Load-bearing means `CASSINI_FORMAT` and every `CASSINI_PAYLOAD_*` and
@@ -202,7 +202,9 @@ Three things the Vorbis comment format leaves open, pinned down here:
 `ENCODER` and the vendor string belong to the muxer, not the producer. ffmpeg
 writes `encoder=Lavf<version>` whatever it was asked for.
 
-### Cassini descriptor tags
+<a id="cassini-descriptor-tags"></a>
+
+### Descriptor tags
 
 Every tag below is REQUIRED, and every one MUST carry a non-empty value. A
 producer with no value for one of them has a file it cannot write.
@@ -575,7 +577,7 @@ document, not how the words came to exist.
 A word-timed body is
 [`spec/cassini-words-v1.md`](spec/cassini-words-v1.md), with media type
 `application/vnd.cassini.transcript-words+json`. A display body retains its
-native document format: Cassini writes `transcript.display.v1`, with `blocks`,
+native document format: Zirmeto writes `transcript.display.v1`, with `blocks`,
 and media type `application/vnd.cassini.transcript-readable+json`. It is not a
 `cassini.words.v1` body. A consumer that does not implement a body's `format`
 MUST treat that transcript as unavailable without rejecting the file.
@@ -636,7 +638,7 @@ this format defines.
    [Trust and integrity](#trust-and-integrity).
 
 In every state, a consumer MUST keep playing the audio. A file that played
-before a Cassini reader touched it MUST play afterwards. Consumers SHOULD show
+before a portable meeting file reader touched it MUST play afterwards. Consumers SHOULD show
 title, date and speaker count before rendering a transcript, since those are
 one small chunk set away and a body may be many.
 
@@ -819,7 +821,7 @@ them is `unverified`.
 Producers MUST:
 
 - produce valid Ogg Opus;
-- write every tag under [Cassini descriptor tags](#cassini-descriptor-tags);
+- write every tag under [Descriptor tags](#descriptor-tags);
 - embed a manifest that validates against the schema;
 - compute `CASSINI_AUDIO_OPUS_SHA256` over the canonical packet stream;
 - keep summary tags and manifest in agreement;

@@ -27,7 +27,7 @@
 		},
 		{
 			name: 'Python producer',
-			what: 'Packs Ogg Opus audio and timed words into a Cassini file',
+			what: 'Packs Ogg Opus audio and timed words into a portable meeting file',
 			href: `${site.repo}/blob/main/tools/cassini-pack.py`,
 			meta: 'Python, stdlib only'
 		},
@@ -53,7 +53,7 @@
 </script>
 
 <svelte:head>
-	<title>Cassini — a whole meeting in one file</title>
+	<title>Portable meeting file — a whole meeting in one file</title>
 	<meta name="description" content={site.description} />
 </svelte:head>
 
@@ -62,7 +62,7 @@
 		A whole meeting<br /><span>in one file.</span>
 	</h1>
 	<p class="hero-lede">
-		A Cassini portable meeting file is an ordinary Ogg <code>.opus</code> audio file at 48 kHz.
+		A portable meeting file is an ordinary Ogg <code>.opus</code> audio file at 48 kHz.
 	</p>
 	<p class="hero-description">
 		What makes it special is everything packed in alongside the audio: the transcript, the speakers,
@@ -159,7 +159,7 @@
 
 	<a class="current" href="{base}/spec/v1/">
 		<p class="eyebrow eyebrow--plain">Current version · Published 2 September 2026</p>
-		<h3>Cassini v1 <span aria-hidden="true">→</span></h3>
+		<h3>Portable meeting file v1 <span aria-hidden="true">→</span></h3>
 		<p class="current-what">
 			The file structure, metadata, producer requirements and reader behavior.
 		</p>
@@ -215,8 +215,8 @@
 	<div class="impl">
 		<article>
 			<p>
-				gocassini is the reference implementation. It records Nextcloud Talk calls, transcribes them
-				and saves each meeting as a Cassini file. Open source, installed as a Nextcloud app.
+				Zirmeto for Nextcloud is the reference implementation. It records Nextcloud Talk calls, transcribes them
+				and saves each meeting as a portable meeting file. Open source, installed as a Nextcloud app.
 			</p>
 			<div class="impl-links">
 				<a href={site.appUrl} rel="noreferrer">gocassini.com ↗</a>

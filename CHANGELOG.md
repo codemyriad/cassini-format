@@ -1,7 +1,7 @@
 # Changelog
 
 Versions of the format itself, not of this repository. Version 1 is the first
-published one. The three before it were private drafts used inside Cassini,
+published one. The three before it were private drafts used inside Zirmeto,
 and two of them also called themselves `/1` on the wire; [`spec/drafts/`](spec/drafts/)
 says how a reader tells them apart.
 
@@ -9,6 +9,15 @@ says how a reader tells them apart.
 
 The wire format did not move. These change what the documents say about it, and
 what the schemas accept.
+
+### 2026-12-16 — the format's name
+
+The format is called the portable meeting file. It was previously called the
+Cassini format, after the recorder it came from, which is now Zirmeto.
+
+Only the name in the prose changed. The `CASSINI_*` tags, the
+`org.cassini.portable-meeting/1` identifier, the media types, the schemas and
+their URLs are unchanged.
 
 ### 2026-11-09 — when the recording started
 

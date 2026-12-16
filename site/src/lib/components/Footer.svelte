@@ -23,7 +23,7 @@
 				<ul>
 					<li><a href="{base}/try/">Open a file</a></li>
 					<li><a href="{base}/consume/">Read a file in code</a></li>
-					<li><a href="{base}/produce/">Create a Cassini file</a></li>
+					<li><a href="{base}/produce/">Create a portable meeting file</a></li>
 					<li>
 						<a href="{base}/build/#check-a-file-then-test-your-implementation">Conformance</a>
 					</li>
@@ -80,7 +80,7 @@
 				<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noreferrer"
 					>CC0&nbsp;1.0</a
 				>. The transcript player is
-				<a href="https://gocassini.com" rel="noreferrer">Cassini</a>’s published viewer
+				<a href="https://gocassini.com" rel="noreferrer">Zirmeto</a>’s published viewer
 				(AGPL-3.0), loaded from dist.gocassini.com.
 			</p>
 		</div>

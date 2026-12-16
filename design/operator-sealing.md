@@ -1,6 +1,6 @@
 # How the operator guarantees the file exists
 
-Moved out of the specification: this describes how the Cassini operator
+Moved out of the specification: this describes how the Zirmeto operator
 produces and hands off portable meeting files, not what a portable meeting file
 *is*. Another producer could do this completely differently and still emit
 conforming files. It is kept because the failure it fixes is easy to repeat.

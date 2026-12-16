@@ -4,9 +4,9 @@
  * whole site moves together if that ever changes.
  */
 export const site = {
-	name: 'Cassini',
-	url: 'https://format.gocassini.com',
-	formatName: 'Cassini portable meeting',
+	name: 'Zirmeto',
+	url: 'https://format.zirmeto.talk',
+	formatName: 'Portable meeting file',
 	tagPrefix: 'CASSINI_',
 	formatId: 'org.cassini.portable-meeting/1',
 	currentVersion: 1,
@@ -14,7 +14,7 @@ export const site = {
 	implRepo: 'https://github.com/codemyriad/gocassini',
 	/** The app that implements this format: recorder, transcriber and packer. */
 	appUrl: 'https://gocassini.com',
-	appName: 'gocassini',
+	appName: 'Zirmeto for Nextcloud',
 	company: 'Code Myriad',
 	companyUrl: 'https://codemyriad.io',
 	description:

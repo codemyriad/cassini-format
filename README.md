@@ -1,11 +1,14 @@
-# cassini-format
+# Portable meeting file
 
-A Cassini portable meeting is an ordinary `.opus` file. Any player plays it,
+> [!NOTE]
+> This was previously called the Cassini format.
+
+A portable meeting file is an ordinary `.opus` file. Any player plays it,
 because that is all it is: Ogg Opus, 48 kHz. It also carries its own
 word-timestamped transcript, the speakers, and a record of what produced the
 text, in the OpusTags header, where a player that does not care ignores them.
 
-The website is <https://format.gocassini.com/>. Everything on it is
+The website is <https://format.zirmeto.talk/>. Everything on it is
 built from this repository.
 
 ## What is here
@@ -27,7 +30,7 @@ built from this repository.
 ## Try it on a file
 
 The site lists every tool, with its language and licence, at
-<https://format.gocassini.com/build/>, including a browser reader that needs no
+<https://format.zirmeto.talk/build/>, including a browser reader that needs no
 install. From this repository:
 
 ```bash
@@ -76,7 +79,7 @@ Three commitments run through it:
 
 ## Implementations
 
-[gocassini](https://gocassini.com) is the reference implementation: it records
+[Zirmeto for Nextcloud](https://gocassini.com) is the reference implementation: it records
 a meeting, transcribes it and packs the result into one of these files. It is
 [open source](https://github.com/codemyriad/gocassini) and ships as a
 [Nextcloud app](https://apps.nextcloud.com/apps/gocassini). The readers in

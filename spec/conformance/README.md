@@ -78,7 +78,7 @@ suite names, or missed a SHOULD; the reader cannot be wrong there. A failure is
 a reader disagreeing with a rule that exists.
 
 Results were checked on 2026-09-07 against
-[Cassini PR 276](https://github.com/codemyriad/gocassini/pull/276), based on fetched
+[gocassini PR 276](https://github.com/codemyriad/gocassini/pull/276), based on fetched
 main `e4856e9fac32c447d6c5e023681433319d7ea3c8`. Its only failure is the existing
 tag/manifest disagreement policy in 011, reproduced on that starting main.
 All four new vectors pass. See the

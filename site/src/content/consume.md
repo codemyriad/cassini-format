@@ -9,7 +9,7 @@ on this site, then run it:
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-read-pure.py
-curl -fLO https://format.gocassini.com/demo/{{demo.filename}}
+curl -fLO https://format.zirmeto.talk/demo/{{demo.filename}}
 python3 cassini-read-pure.py {{demo.filename}}
 ```
 
@@ -126,7 +126,7 @@ curl -fLo cassini_extract.py https://raw.githubusercontent.com/codemyriad/cassin
 python3 cassini_extract.py meeting.opus --check
 ```
 
-For a readable Cassini file this prints `ok` for the manifest and each decoded
+For a readable portable meeting file this prints `ok` for the manifest and each decoded
 transcript. A missing chunk, damaged payload or mismatched digest stops the
 check with an explanation. This checks payload bytes, not every semantic rule
 in the specification, and ffprobe merges duplicate comment names, so it cannot
@@ -205,7 +205,7 @@ demands padding.
   ids, different order. Neither is wrong.
 * **A comment header can be large.**
   [RFC 7845 §5.2](https://www.rfc-editor.org/rfc/rfc7845#section-5.2) lets a
-  generic reader ignore comments past the first 61,440 octets. A Cassini reader
+  generic reader ignore comments past the first 61,440 octets. A portable meeting file reader
   may not: on a long recording the tags that make the file decodable sit past
   that mark. Read the whole `OpusTags` packet, and over HTTP fetch more until
   you have it.

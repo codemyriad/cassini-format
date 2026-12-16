@@ -4,15 +4,15 @@
 </script>
 
 <svelte:head>
-	<title>Writing a Cassini file — Cassini format</title>
+	<title>Writing a portable meeting file — Zirmeto</title>
 	<meta
 		name="description"
-		content="How to embed a word-timed transcript in an Ogg Opus audio file: the requirements for a valid Cassini file, with a complete producer in stdlib Python."
+		content="How to embed a word-timed transcript in an Ogg Opus audio file: the requirements for a valid portable meeting file, with a complete producer in stdlib Python."
 	/>
 </svelte:head>
 
 <Doc
-	title="Create a Cassini file"
+	title="Create a portable meeting file"
 	kicker="Implementation guide · writing"
 	lede="Take existing audio and timed words through packaging, checking and sharing. Try the complete example, then use your own inputs."
 	html={data.html}

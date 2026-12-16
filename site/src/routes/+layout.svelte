@@ -2,6 +2,7 @@
 	import '../app.css';
 	import Nav from '$lib/components/Nav.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import RenameNotice from '$lib/components/RenameNotice.svelte';
 
 	let { children, data } = $props();
 
@@ -33,6 +34,7 @@
 </svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>
+<RenameNotice />
 <Nav />
 <main id="main">{@render children()}</main>
 <Footer />

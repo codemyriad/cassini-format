@@ -4,10 +4,10 @@
 </script>
 
 <svelte:head>
-	<title>Tools — Cassini format</title>
+	<title>Tools — Portable meeting file</title>
 	<meta
 		name="description"
-		content="Standalone readers, a producer, the audio digest tool, the conformance suite and a one-line ffprobe recipe for working with Cassini .opus files."
+		content="Standalone readers, a producer, the audio digest tool, the conformance suite and a one-line ffprobe recipe for working with portable meeting files."
 	/>
 </svelte:head>
 
@@ -20,7 +20,7 @@
 	wrapTables
 	next={[
 		{ href: '/consume/', label: 'Read a file in code' },
-		{ href: '/produce/', label: 'Create a Cassini file' },
+		{ href: '/produce/', label: 'Create a portable meeting file' },
 		{ href: '/spec/', label: 'Implement the specification' }
 	]}
 />
