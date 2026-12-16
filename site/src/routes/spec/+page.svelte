@@ -5,10 +5,10 @@
 </script>
 
 <svelte:head>
-	<title>Specification & implementation resources — Cassini</title>
+	<title>Specification & implementation resources — Zirmeto</title>
 	<meta
 		name="description"
-		content="The Cassini v1 specification, transcript format, audio digest, JSON Schemas and conformance suite. Everything you need to implement the open format."
+		content="The portable meeting file v1 specification, transcript format, audio digest, JSON Schemas and conformance suite. Everything you need to implement the open format."
 	/>
 </svelte:head>
 
@@ -19,7 +19,7 @@
 <div class="shell reference">
 	<a class="current" href="{base}/spec/v1/">
 		<p class="eyebrow eyebrow--plain">Current version · Published 2 September 2026</p>
-		<h2>Cassini v1 <span aria-hidden="true">→</span></h2>
+		<h2>Portable meeting file v1 <span aria-hidden="true">→</span></h2>
 		<p class="current-what">
 			The file structure, metadata, producer requirements and reader behavior.
 		</p>
@@ -113,8 +113,8 @@
 
 	<p class="licence">
 		Specification text: CC BY 4.0. Schemas, test vectors and standalone readers/producer: CC0. The <a
-			href={site.implRepo}>gocassini reference application</a
-		> and the site's Cassini transcript component are AGPL-3.0.
+			href={site.implRepo}>Zirmeto for Nextcloud reference application</a
+		> and the site's Zirmeto transcript component are AGPL-3.0.
 	</p>
 </div>
 

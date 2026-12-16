@@ -3,7 +3,7 @@
 Date: 2026-09-01
 
 Two wire formats came before the published one. Both were used only inside
-Cassini, neither was ever documented publicly, and no file carrying them left the
+Zirmeto, neither was ever documented publicly, and no file carrying them left the
 project. They are kept here because files in those formats still exist on our own
 disks and something has to be able to read them.
 

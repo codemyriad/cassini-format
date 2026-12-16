@@ -102,7 +102,7 @@ audio never needs it.
 ## The Ogg page CRC
 
 RFC 3533 names the polynomial and stops, and the rest is not the common
-default. Every Cassini file uses:
+default. Every portable meeting file uses:
 
 | Parameter | Value |
 |---|---|

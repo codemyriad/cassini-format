@@ -47,7 +47,7 @@ ${schemas.map((s) => `- [${s.title}](${origin}/schema/${s.file})`).join('\n')}
 
 - [${demo.generatedFrom}](${origin}/demo/${demo.generatedFrom}): a valid ${site.formatId} file, ${(demo.bytes / 1024 / 1024).toFixed(2)} MB, ${Object.keys(demo.speakers).length} speakers, ${demo.transcript?.wordCount ?? 0} word-timed items. “${demo.readableTags.TITLE}” is a NASA/JPL mission-control recording. Courtesy NASA/JPL-Caltech. Its transcript combines independent audio recognition with JPL captions; uncertain speech and speaker identities are documented in the demo production notes.
 - [How it was made](${origin}/demo/README.md)
-- The site uses Cassini’s AGPL-3.0 transcript component, with inline interjections, playback highlighting, and seeking from timestamps, passages or brief replies.
+- The site uses Zirmeto’s AGPL-3.0 transcript component, with inline interjections, playback highlighting, and seeking from timestamps, passages or brief replies.
 
 ## Standalone reference code, all CC0
 

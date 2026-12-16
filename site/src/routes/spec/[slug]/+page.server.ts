@@ -23,7 +23,7 @@ export const entries = () => [
 
 const PAGES: Record<string, Page> = {
 	v1: {
-		title: 'Cassini portable meeting, version 1',
+		title: 'Portable meeting file, version 1',
 		kicker: 'Specification · current',
 		lede: 'The open specification for an Ogg Opus audio file with an embedded, word-timed transcript: the container, the tags, the manifest, and what a reader owes the person in front of it.',
 		source: 'SPEC.md',
@@ -36,7 +36,7 @@ const PAGES: Record<string, Page> = {
 	},
 	// The same document at its older address. Kept so that links do not break.
 	document: {
-		title: 'Cassini portable meeting, version 1',
+		title: 'Portable meeting file, version 1',
 		kicker: 'Specification · current',
 		lede: 'The specification, whole. The same page as /spec/v1/.',
 		source: 'SPEC.md',

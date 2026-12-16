@@ -27,10 +27,10 @@
 </script>
 
 <svelte:head>
-	<title>Open a file — Cassini format</title>
+	<title>Open a file — Portable meeting file</title>
 	<meta
 		name="description"
-		content="Find a passage in a transcript and listen to check what was actually said. Try a sample meeting or open your own Cassini file. Local files stay in your browser."
+		content="Find a passage in a transcript and listen to check what was actually said. Try a sample meeting or open your own portable meeting file. Local files stay in your browser."
 	/>
 </svelte:head>
 

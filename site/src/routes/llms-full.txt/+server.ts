@@ -25,7 +25,7 @@ export async function GET() {
 This document: ${origin}/llms-full.txt
 Wire version: ${site.formatId}
 Spec text CC BY 4.0. Schemas, test vectors and standalone readers/producer CC0.
-The site's embedded Cassini transcript component is AGPL-3.0.
+The site's embedded Zirmeto transcript component is AGPL-3.0.
 
 WHAT THIS IS
 

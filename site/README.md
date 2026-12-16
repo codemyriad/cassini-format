@@ -1,7 +1,7 @@
 # The format website
 
-The public site for the Cassini portable meeting format at
-<https://format.gocassini.com/>. SvelteKit with
+The public site for the portable meeting file format at
+<https://format.zirmeto.talk/>. SvelteKit with
 `adapter-static`, so `npm run build` produces a plain directory of files that any
 static host will serve. There is no server side and nothing host-specific in the
 config.
@@ -30,7 +30,7 @@ reference hub for the versioned contracts and schemas, and `/changelog/` renders
 `../CHANGELOG.md`. `/build/` is the tools hub: every reader and producer with its
 language and licence, plus the conformance setup. `/try/` opens the example or
 a local `.opus`/`.ogg` file in the shared transcript player; local files are
-read directly in the browser. The player uses Cassini’s transcript component,
+read directly in the browser. The player uses Zirmeto’s transcript component,
 including inline interjections and word playback highlighting. Hover highlights
 individual words; click one to seek to it. `/karaoke/` keeps the separate song
 karaoke view, unlisted. `/consume/` and `/produce/` carry a visitor from sample
@@ -84,9 +84,9 @@ plain `npm run build` does not.
 
 See `static/demo/README.md` for the script and how the audio was made.
 
-The standalone readers and producer are CC0. The transcript player is Cassini's
+The standalone readers and producer are CC0. The transcript player is Zirmeto's
 AGPL-3.0 viewer, loaded from `dist.gocassini.com` and not part of this
-repository; see [the Cassini transcript component](#the-cassini-transcript-component).
+repository; see [the Zirmeto transcript component](#the-zirmeto-transcript-component).
 
 ## Deploying
 
@@ -108,15 +108,15 @@ LFS demo assets), so unrelated local static files cannot enter the deployment:
 ```bash
 npm ci
 npm run check:embed
-SITE_URL=https://format.gocassini.com npm run build
+SITE_URL=https://format.zirmeto.talk npm run build
 wrangler pages deploy build --project-name cassini-format --branch main
 ```
 
 Canonical links and the URLs in `llms.txt` and `llms-full.txt` default to
-`https://format.gocassini.com`. `SITE_URL` overrides the complete site root;
+`https://format.zirmeto.talk`. `SITE_URL` overrides the complete site root;
 set it to an empty string for relative links in a portable preview. Wrangler
 needs the configured Cloudflare credentials and account. After deployment,
-verify `https://format.gocassini.com/`, `/schema/`, and `/llms-full.txt`.
+verify `https://format.zirmeto.talk/`, `/schema/`, and `/llms-full.txt`.
 
 Schema `$id` values and new recordings’ `CASSINI_PAYLOAD_SCHEMA` tags use
 `https://format.gocassini.com/schema/`.
@@ -127,15 +127,15 @@ For a deploy under a subpath rather than a domain root, set `BASE_PATH`:
 BASE_PATH=/cassini-format npm run build
 ```
 
-## The Cassini transcript component
+## The Zirmeto transcript component
 
-The players show recordings in Cassini's published viewer, the
+The players show recordings in Zirmeto's published viewer, the
 `<cassini-meeting>` embed. The site loads it the way any page does, with one
 script from `https://dist.gocassini.com/embed/<version>/viewer.js`. Its contract
 is gocassini's
 [`cassini-viewer/ATTRIBUTES.md`](https://github.com/codemyriad/gocassini/blob/main/cassini-viewer/ATTRIBUTES.md).
 Turn reconstruction, inline interjections, overlap labels, word seeking,
-playback and follow behavior are all Cassini's. The site has no transcript
+playback and follow behavior are all Zirmeto's. The site has no transcript
 renderer of its own and no copy of the viewer's source.
 
 ### Updating the viewer

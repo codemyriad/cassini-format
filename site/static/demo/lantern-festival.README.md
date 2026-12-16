@@ -31,7 +31,7 @@ festival and the artifacts are invented, and the URLs use the reserved
 ## How they were made
 
 The script is `showcase-lantern-festival.v1.json`, a fixture from
-[gocassini](https://github.com/codemyriad/gocassini)'s test harness, written to
+[Zirmeto for Nextcloud](https://github.com/codemyriad/gocassini)'s test harness, written to
 sound like a real meeting: interruptions, corrections, dates, filenames, issue
 numbers and action items. A copy of the scenario as used here is next to these
 files as `lantern-festival.scenario.json`.

@@ -5,7 +5,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.title} — Cassini format</title>
+	<title>{data.title} — Portable meeting file</title>
 	<meta name="description" content={data.blurb} />
 </svelte:head>
 

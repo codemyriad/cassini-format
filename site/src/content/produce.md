@@ -13,8 +13,8 @@ the example audio and its matching word data:
 
 ```bash
 curl -fLO https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-pack.py
-curl -fLO https://format.gocassini.com/demo/{{demo.filename}}
-curl -fLO https://format.gocassini.com/demo/{{demo.wordInput}}
+curl -fLO https://format.zirmeto.talk/demo/{{demo.filename}}
+curl -fLO https://format.zirmeto.talk/demo/{{demo.wordInput}}
 python3 cassini-pack.py {{demo.filename}} {{demo.wordInput}} meeting.opus \
   --title "My portable recording" --created-at 2026-09-09T09:00:00Z
 ```
@@ -24,7 +24,7 @@ The result is `meeting.opus`, containing **{{demo.words}} words** and
 after reading back the output and comparing the compressed audio with the input.
 [Open the result](/try/) to read and listen to your newly packaged file.
 
-The sample source already has Cassini metadata. This exercise uses its audio
+The sample source already has portable meeting file metadata. This exercise uses its audio
 and supplies the words again. The packer writes a new manifest from the supplied
 inputs; it does not merge existing transcripts or other metadata from the source.
 
@@ -78,7 +78,7 @@ the responsibility of the pipeline that supplied them.
 
 The producer's self-check establishes that packaging preserved the audio digest.
 Before sharing, [validate the output](#checking-your-work) and open the result in
-the recipient's software. An ordinary Ogg Opus player can play it; a Cassini
+the recipient's software. An ordinary Ogg Opus player can play it; a portable meeting file
 reader can also show the embedded transcript.
 
 ## What you are making
@@ -91,7 +91,7 @@ base64url-encoded and cut into numbered pieces.
 What a producer MUST do is normative and not restated here: the container and
 digest rules are in [Writing a file](/spec/v1/#writing-a-file), and every tag a
 file has to carry, with its exact value, is in
-[Cassini descriptor tags](/spec/v1/#cassini-descriptor-tags).
+[Descriptor tags](/spec/v1/#descriptor-tags).
 
 <!-- TODO(chris): wording -->
 Beyond that, the reference producer writes readable `TITLE`, `DATE` and

@@ -102,7 +102,7 @@
 			if (!result.transcript?.words?.length) {
 				error = result.cassini
 					? 'That file carries no transcript this reader could load.'
-					: 'That is ordinary audio with no Cassini metadata, so there are no words to show.';
+					: 'That is ordinary audio with no portable meeting file metadata, so there are no words to show.';
 			}
 		} catch (e) {
 			error = e instanceof Error ? e.message : String(e);

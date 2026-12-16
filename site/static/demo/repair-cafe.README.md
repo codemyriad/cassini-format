@@ -5,15 +5,15 @@ between three fictional volunteers. Rain forces their Saturday repair café
 indoors, but the hall isn't free until 10:30. They work through opening time,
 bike bookings, table space and who needs to call whom.
 
-- [Full Cassini file](repair-cafe.opus): about two minutes, three speakers.
+- [Full portable meeting file](repair-cafe.opus): about two minutes, three speakers.
 - [Short excerpt](repair-cafe-excerpt.opus): the first scene, about 42 seconds.
 - [Multitrack source recording](repair-cafe.multitrack.mkv): three separate,
   synchronized, lossless audio tracks, labelled Maya, Jonah and Tess.
 - [Authored script](repair-cafe.script.json) and [production record](repair-cafe.production.json).
 
-The public `.opus` files are produced by **Cassini itself** from the multitrack
+The public `.opus` files are produced by **Zirmeto itself** from the multitrack
 recording. Their transcripts are its unedited speech-recognition output.
-The script and external timing estimates are not supplied to Cassini.
+The script and external timing estimates are not supplied to Zirmeto.
 
 ## Generating the voices
 
@@ -41,24 +41,24 @@ preserved, and acknowledgment clips retain quiet handles to avoid cutting
 consonants. Eleven v3's returned character timestamps were not used: they led
 the speech by up to two seconds in these takes.
 
-## Processing with Cassini
+## Processing with Zirmeto
 
-Cassini reads the three participant-labelled streams, mixes the listening
+Zirmeto reads the three participant-labelled streams, mixes the listening
 copy, recognizes each speaker separately, measures cross-track attribution,
 and bounds word ends against that speaker's audio. The recipe uses its bundled
 **Parakeet TDT 0.6B v3 fp32** recognizer through sherpa-onnx on CPU. Automatic
 speaker-name hints are disabled for this example; optional summary generation
 is off. Speaker identity comes from the source stream metadata.
 
-Processing this source exposed a Cassini windowing bug: a VAD span contained
+Processing this source exposed a Zirmeto windowing bug: a VAD span contained
 an acknowledgment, a long quiet gap and a later sentence. Fixed decoding windows
 cut through that sentence and lost part of it. The included
-[Cassini patch](https://github.com/codemyriad/cassini-format/blob/main/site/scripts/cassini-vad-silence.patch)
+[Zirmeto patch](https://github.com/codemyriad/cassini-format/blob/main/site/scripts/cassini-vad-silence.patch)
 splits long VAD spans at sustained acoustic silence before applying the usual
 windowing to continuous speech. The production record identifies the base
 revision and patch, so this is a reviewable pipeline change.
 
-Cassini then packs the listening copy and recognized words into each `.opus`
+Zirmeto then packs the listening copy and recognized words into each `.opus`
 file. The site copies those exact bytes, without retagging or editing the
 transcript. [Full transcript JSON](repair-cafe.words.json) and
 [excerpt JSON](repair-cafe-excerpt.words.json) are decoded copies of their
@@ -67,13 +67,13 @@ recognizer/attribution provenance carried by the files.
 
 Recognition and word boundaries are model estimates, not manual ground truth.
 The script is available for comparison. The recognizer repeats “until” once
-in the opening sentence; that small error is retained in both files. Cassini's
+in the opening sentence; that small error is retained in both files. Zirmeto's
 `provenance.wordTimings.endsBoundedByAudio` records its acoustic word-end check;
 it does not promise perfect recognition or sample-accurate word starts.
 
 ## The transcript interface
 
-The site mounts Cassini's actual `MeetingView` component, including its turn
+The site mounts Zirmeto's actual `MeetingView` component, including its turn
 reconstruction, inline interjections, individual word hover/seek targets and
 playback highlighting. Both speakers' words can
 highlight during an overlap. Word times come from the file, with no timing
@@ -81,7 +81,7 @@ interpolation in the player.
 
 Upstream PR #229 unintentionally removed word interactions. The restoration is
 tracked in [D-734](https://linear.app/code-myriad/issue/D-734/restore-word-level-transcript-highlighting-and-seeking-in-the-cassini).
-This site uses that same Cassini implementation; its integration patch does
+This site uses that same Zirmeto implementation; its integration patch does
 not add a separate word renderer or highlighting algorithm.
 
 ## Rebuilding
@@ -102,7 +102,7 @@ avoids repeat API calls; changed inputs require a fresh cache. Review new takes
 because the model's seed is best effort. The alignment step rejects unexpected
 omissions or substitutions before the tracks are assembled.
 
-Build Cassini from the revision in the production record in an isolated checkout,
+Build Zirmeto from the revision in the production record in an isolated checkout,
 with the included VAD patch applied. Then run the native pipeline:
 
 ```bash
@@ -123,6 +123,6 @@ remain available for existing links. That older example used Kokoro-82M and
 interpolated word timings. `elements.opus` powers the separate song karaoke demo.
 
 The script, metadata and demo fixtures follow the repository's
-[licensing terms](../../../LICENSE.md). Voice models are not included. Cassini's
+[licensing terms](../../../LICENSE.md). Voice models are not included. Zirmeto's
 component and the transcription patch are AGPL-3.0; the independent format
 readers and producer remain CC0.

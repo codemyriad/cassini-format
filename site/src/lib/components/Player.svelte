@@ -147,7 +147,7 @@
 			case 'unverified':
 				return `${result.verified.manifest && result.verified.transcript ? 'Transcript and metadata checks passed. ' : ''}This browser has not checked the audio fingerprint.`;
 			case 'plain-audio':
-				return 'Plain audio · This file has no Cassini transcript. You can still listen.';
+				return 'Plain audio · This file has no embedded transcript. You can still listen.';
 			case 'invalid-cassini-metadata':
 				return 'The embedded data could not be read. You can still listen to valid audio.';
 			case 'unknown-cassini-format':

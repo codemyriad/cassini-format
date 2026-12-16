@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>JSON Schemas — Cassini format</title>
+	<title>JSON Schemas — Portable meeting file</title>
 	<meta
 		name="description"
 		content="The manifest and transcript-body schemas, CC0, served from a stable URL."

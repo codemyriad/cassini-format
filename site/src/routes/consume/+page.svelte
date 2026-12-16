@@ -4,10 +4,10 @@
 </script>
 
 <svelte:head>
-	<title>Reading a Cassini file — Cassini format</title>
+	<title>Reading a portable meeting file — Zirmeto</title>
 	<meta
 		name="description"
-		content="How to read the embedded transcript out of a Cassini .opus audio file, in shell, JavaScript, Python or Go."
+		content="How to read the embedded transcript out of a portable meeting file, an .opus audio file, in shell, JavaScript, Python or Go."
 	/>
 </svelte:head>
 
