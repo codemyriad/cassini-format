@@ -33,7 +33,7 @@ if (!version || !/^[0-9A-Za-z][0-9A-Za-z.-]{0,63}$/.test(version) || /^v[0-9]+$/
 	throw new Error('Provide an exact published version, for example npm run update:embed -- main-51cc71e1');
 }
 const override = !update && process.argv[2];
-const src = override || `https://dist.gocassini.com/embed/${version}/viewer.js`;
+const src = override || `https://dist.zirmeto.talk/embed/${version}/viewer.js`;
 
 const fetchText = async (url) => {
 	const response = await fetch(url, { signal: AbortSignal.timeout(30000) });

@@ -85,7 +85,7 @@ plain `npm run build` does not.
 See `static/demo/README.md` for the script and how the audio was made.
 
 The standalone readers and producer are CC0. The transcript player is Cassini's
-AGPL-3.0 viewer, loaded from `dist.gocassini.com` and not part of this
+AGPL-3.0 viewer, loaded from `dist.zirmeto.talk` and not part of this
 repository; see [the Cassini transcript component](#the-cassini-transcript-component).
 
 ## Deploying
@@ -131,7 +131,7 @@ BASE_PATH=/zirmeto-format npm run build
 
 The players show recordings in Cassini's published viewer, the
 `<cassini-meeting>` embed. The site loads it the way any page does, with one
-script from `https://dist.gocassini.com/embed/<version>/viewer.js`. Its contract
+script from `https://dist.zirmeto.talk/embed/<version>/viewer.js`. Its contract
 is gocassini's
 [`cassini-viewer/ATTRIBUTES.md`](https://github.com/codemyriad/gocassini/blob/main/cassini-viewer/ATTRIBUTES.md).
 Turn reconstruction, inline interjections, overlap labels, word seeking,

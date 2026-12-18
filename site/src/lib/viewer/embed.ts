@@ -14,7 +14,7 @@ export const CASSINI_EMBED_VERSION = 'main-51cc71e1';
 
 export const CASSINI_EMBED_SRC: string =
 	import.meta.env.VITE_CASSINI_EMBED_SRC ||
-	`https://dist.gocassini.com/embed/${CASSINI_EMBED_VERSION}/viewer.js`;
+	`https://dist.zirmeto.talk/embed/${CASSINI_EMBED_VERSION}/viewer.js`;
 
 let loading: Promise<void> | null = null;
 

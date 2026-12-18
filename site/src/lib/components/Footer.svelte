@@ -81,7 +81,7 @@
 					>CC0&nbsp;1.0</a
 				>. The transcript player is
 				<a href="https://gocassini.com" rel="noreferrer">Cassini</a>’s published viewer
-				(AGPL-3.0), loaded from dist.gocassini.com.
+				(AGPL-3.0), loaded from dist.zirmeto.talk.
 			</p>
 		</div>
 	</div>

@@ -5,7 +5,7 @@ describe('the Cassini embed this site loads', () => {
 	it('is one exact published version, not a moving channel', () => {
 		expect(CASSINI_EMBED_VERSION).not.toMatch(/^v\d+$/);
 		expect(CASSINI_EMBED_SRC).toBe(
-			`https://dist.gocassini.com/embed/${CASSINI_EMBED_VERSION}/viewer.js`
+			`https://dist.zirmeto.talk/embed/${CASSINI_EMBED_VERSION}/viewer.js`
 		);
 	});
 });
