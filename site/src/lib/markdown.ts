@@ -56,17 +56,17 @@ function rewriteHref(href: string): string | null {
 	if (file.endsWith('.md')) {
 		const slug = file.slice(0, -3);
 		if (!inSpecDir && !PUBLISHED_DESIGN.includes(slug)) {
-			return `https://github.com/codemyriad/cassini-format/blob/main/${clean}`;
+			return `https://github.com/codemyriad/zirmeto-format/blob/main/${clean}`;
 		}
 		return `/${inSpecDir ? 'spec' : 'design'}/${slug}/${anchor}`;
 	}
 	// Source files and fixtures stay pointing at the repository.
 	if (/\.(py|txt|json|go|js|mjs|ts|sh)$/.test(file)) {
-		return `https://github.com/codemyriad/cassini-format/blob/main/${clean}`;
+		return `https://github.com/codemyriad/zirmeto-format/blob/main/${clean}`;
 	}
 	// A directory link (no extension, or a trailing slash) is a repo tree.
 	if (rawPath.endsWith('/') || !file.includes('.')) {
-		return `https://github.com/codemyriad/cassini-format/tree/main/${clean.replace(/\/$/, '')}`;
+		return `https://github.com/codemyriad/zirmeto-format/tree/main/${clean.replace(/\/$/, '')}`;
 	}
 	return null;
 }

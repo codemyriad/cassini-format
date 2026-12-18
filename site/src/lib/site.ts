@@ -10,7 +10,7 @@ export const site = {
 	tagPrefix: 'CASSINI_',
 	formatId: 'org.cassini.portable-meeting/1',
 	currentVersion: 1,
-	repo: 'https://github.com/codemyriad/cassini-format',
+	repo: 'https://github.com/codemyriad/zirmeto-format',
 	implRepo: 'https://github.com/codemyriad/gocassini',
 	/** The app that implements this format: recorder, transcriber and packer. */
 	appUrl: 'https://gocassini.com',

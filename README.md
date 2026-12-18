@@ -1,4 +1,4 @@
-# cassini-format
+# zirmeto-format
 
 A Cassini portable meeting is an ordinary `.opus` file. Any player plays it,
 because that is all it is: Ogg Opus, 48 kHz. It also carries its own

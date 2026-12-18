@@ -53,7 +53,7 @@ is off. Speaker identity comes from the source stream metadata.
 Processing this source exposed a Cassini windowing bug: a VAD span contained
 an acknowledgment, a long quiet gap and a later sentence. Fixed decoding windows
 cut through that sentence and lost part of it. The included
-[Cassini patch](https://github.com/codemyriad/cassini-format/blob/main/site/scripts/cassini-vad-silence.patch)
+[Cassini patch](https://github.com/codemyriad/zirmeto-format/blob/main/site/scripts/cassini-vad-silence.patch)
 splits long VAD spans at sustained acoustic silence before applying the usual
 windowing to continuous speech. The production record identifies the base
 revision and patch, so this is a reviewable pipeline change.

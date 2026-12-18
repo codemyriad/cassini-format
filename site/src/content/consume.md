@@ -8,7 +8,7 @@ You need Python 3 and `curl`. Download the CC0 reader and the same example used
 on this site, then run it:
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-read-pure.py
+curl -fLO https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-read-pure.py
 curl -fLO https://format.gocassini.com/demo/{{demo.filename}}
 python3 cassini-read-pure.py {{demo.filename}}
 ```
@@ -24,7 +24,7 @@ The command above is a preview. For an integration, download the same reader
 under an importable name and write the full data to `transcript.json`:
 
 ```bash
-curl -fLo cassini_reader.py https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-read-pure.py
+curl -fLo cassini_reader.py https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-read-pure.py
 python3 - {{demo.filename}} <<'PY'
 import json
 import sys
@@ -58,7 +58,7 @@ only change needed to read another file with a supported word transcript.
 
 ## Use the data in JavaScript
 
-The [standalone JavaScript module](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-read.js)
+The [standalone JavaScript module](https://github.com/codemyriad/zirmeto-format/blob/main/tools/cassini-read.js)
 provides the data independently of the site's interface. It uses browser APIs and
 no runtime dependencies; building an interface is up to your application.
 `fetch` gets the bytes, `DecompressionStream` inflates, `crypto.subtle` checks
@@ -93,7 +93,7 @@ For command-line extraction of a particular transcript, use the CC0 extractor.
 This alternative needs **ffprobe** (part of FFmpeg) as well as Python 3:
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-extract.py
+curl -fLO https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-extract.py
 python3 cassini-extract.py {{demo.filename}} --list
 python3 cassini-extract.py {{demo.filename}} --transcript {{demo.transcriptId}} > selected-transcript.json
 ```
@@ -122,7 +122,7 @@ reader, also [run the conformance suite](/build/#check-a-file-then-test-your-imp
 ### Check the embedded data
 
 ```bash
-curl -fLo cassini_extract.py https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-extract.py
+curl -fLo cassini_extract.py https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-extract.py
 python3 cassini_extract.py meeting.opus --check
 ```
 
@@ -138,7 +138,7 @@ The digest tool reads the compressed Opus packets without decoding the sound.
 Compute the digest, then compare it with the one the file claims:
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-opus-digest.py
+curl -fLO https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-opus-digest.py
 python3 cassini-opus-digest.py meeting.opus
 ffprobe -v error -show_entries stream_tags=CASSINI_AUDIO_OPUS_SHA256 \
         -of default=nw=1:nk=1 meeting.opus

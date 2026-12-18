@@ -124,7 +124,7 @@ Schema `$id` values and new recordings’ `CASSINI_PAYLOAD_SCHEMA` tags use
 For a deploy under a subpath rather than a domain root, set `BASE_PATH`:
 
 ```bash
-BASE_PATH=/cassini-format npm run build
+BASE_PATH=/zirmeto-format npm run build
 ```
 
 ## The Cassini transcript component

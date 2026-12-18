@@ -8,11 +8,11 @@ conversion happen before this step.
 
 ## Write your first file
 
-In a fresh directory, download the [CC0 producer](https://github.com/codemyriad/cassini-format/blob/main/tools/cassini-pack.py),
+In a fresh directory, download the [CC0 producer](https://github.com/codemyriad/zirmeto-format/blob/main/tools/cassini-pack.py),
 the example audio and its matching word data:
 
 ```bash
-curl -fLO https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-pack.py
+curl -fLO https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-pack.py
 curl -fLO https://format.gocassini.com/demo/{{demo.filename}}
 curl -fLO https://format.gocassini.com/demo/{{demo.wordInput}}
 python3 cassini-pack.py {{demo.filename}} {{demo.wordInput}} meeting.opus \
@@ -134,7 +134,7 @@ transcript against the schemas. The commands need **Python 3, curl and ffprobe**
 python3 -m venv .cassini-check
 . .cassini-check/bin/activate
 python3 -m pip install jsonschema
-curl -fLo cassini_extract.py https://raw.githubusercontent.com/codemyriad/cassini-format/main/tools/cassini-extract.py
+curl -fLo cassini_extract.py https://raw.githubusercontent.com/codemyriad/zirmeto-format/main/tools/cassini-extract.py
 curl -fLO https://format.gocassini.com/schema/cassini-portable-meeting-manifest-v1.schema.json
 curl -fLO https://format.gocassini.com/schema/cassini-words-v1.schema.json
 python3 cassini_extract.py meeting.opus > manifest.json
